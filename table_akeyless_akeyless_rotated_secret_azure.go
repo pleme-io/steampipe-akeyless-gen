@@ -34,7 +34,7 @@ func akeylessAkeylessRotatedSecretAzureColumns() []*plugin.Column {
 		{
 			Name:        "application_id",
 			Type:        proto.ColumnType_STRING,
-			Description: "Id of the azure app that hold the serect to be rotated (relevant only for rotator-type=api-key & authentication-credentials=use-target-creds)",
+			Description: "Id of the azure app that hold the serect to be rotated (relevant only for rotator-type=api-key)",
 		},
 		{
 			Name:        "ara_enabled",
@@ -60,6 +60,16 @@ func akeylessAkeylessRotatedSecretAzureColumns() []*plugin.Column {
 			Name:        "description",
 			Type:        proto.ColumnType_STRING,
 			Description: "Description of the object",
+		},
+		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled. Both set the same\nfield; --ara-enabled shipped first and stays as an undocumented alias\nso existing scripts and the Terraform provider keep working.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
 		},
 		{
 			Name:        "explicitly_set_sa",
@@ -102,6 +112,16 @@ func akeylessAkeylessRotatedSecretAzureColumns() []*plugin.Column {
 			Description: "Lock this secret for read/update while an SRA session is active",
 		},
 		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
+		},
+		{
 			Name:        "max_versions",
 			Type:        proto.ColumnType_STRING,
 			Description: "Maximum number of versions",
@@ -137,6 +157,11 @@ func akeylessAkeylessRotatedSecretAzureColumns() []*plugin.Column {
 			Description: "Rotate after SRA session ends [true/false]",
 		},
 		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
+		},
+		{
 			Name:        "rotation_event_in",
 			Type:        proto.ColumnType_JSON,
 			Description: "How many days before the rotation of the item would you like to be notified",
@@ -158,8 +183,8 @@ func akeylessAkeylessRotatedSecretAzureColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "storage_account_key_name",

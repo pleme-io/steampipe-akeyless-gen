@@ -37,6 +37,16 @@ func akeylessAkeylessDynamicSecretGitlabColumns() []*plugin.Column {
 			Description: "Description of the object",
 		},
 		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled; --ara-enabled\nshipped first and stays as an undocumented alias.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
+		},
+		{
 			Name:        "gitlab_access_token",
 			Type:        proto.ColumnType_STRING,
 			Description: "GitLab personal access token",
@@ -98,8 +108,8 @@ func akeylessAkeylessDynamicSecretGitlabColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "tags",

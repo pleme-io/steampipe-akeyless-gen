@@ -337,6 +337,11 @@ func akeylessAkeylessGatewayMigrationColumns() []*plugin.Column {
 			Description: "The name of the key that protects the classic key value (if empty, the account default key will be used)",
 		},
 		{
+			Name:        "schedule_sync",
+			Type:        proto.ColumnType_STRING,
+			Description: "Runs the migration automatically on the specified schedule in UTC. Accepts standard cron syntax. Limited to at most once every 24 hours.",
+		},
+		{
 			Name:        "si_auto_rotate",
 			Type:        proto.ColumnType_STRING,
 			Description: "Enable/Disable automatic/recurrent rotation for migrated secrets. Default is false: only manual rotation is allowed for migrated secrets. If set to true, this command should be combined with --si-rotation-interval and --si-rotation-hour parameters (Relevant only for Server Inventory migration)",

@@ -44,7 +44,7 @@ func akeylessAkeylessAuthMethodUniversalIdentityColumns() []*plugin.Column {
 		{
 			Name:        "child_ttl_limit",
 			Type:        proto.ColumnType_INT,
-			Description: "Maximum child token ttl allowed in uid-create-child-token",
+			Description: "Maximum child token ttl allowed in uid-create-child-token.\nA struct tag cannot hold a constant, so dft must stay equal to types.UniversalIdentityDefaultTTLChildLimit",
 		},
 		{
 			Name:        "delete_protection",
@@ -90,6 +90,11 @@ func akeylessAkeylessAuthMethodUniversalIdentityColumns() []*plugin.Column {
 			Name:        "name",
 			Type:        proto.ColumnType_STRING,
 			Description: "Auth Method name",
+		},
+		{
+			Name:        "owner",
+			Type:        proto.ColumnType_STRING,
+			Description: "Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner\nand pass an empty value to clear it",
 		},
 		{
 			Name:        "product_type",

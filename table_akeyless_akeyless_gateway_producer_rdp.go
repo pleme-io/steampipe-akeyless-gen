@@ -37,6 +37,11 @@ func akeylessAkeylessGatewayProducerRdpColumns() []*plugin.Column {
 			Description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.\nMirrors commands.AgenticRulesParams.AraEnabled.",
 		},
 		{
+			Name:        "block_parent_target_access",
+			Type:        proto.ColumnType_STRING,
+			Description: "Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update",
+		},
+		{
 			Name:        "custom_username_template",
 			Type:        proto.ColumnType_STRING,
 			Description: "Customize how temporary usernames are generated using go template",
@@ -45,6 +50,16 @@ func akeylessAkeylessGatewayProducerRdpColumns() []*plugin.Column {
 			Name:        "delete_protection",
 			Type:        proto.ColumnType_STRING,
 			Description: "Protection from accidental deletion of this object [true/false]",
+		},
+		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled; --ara-enabled\nshipped first and stays as an undocumented alias.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
 		},
 		{
 			Name:        "fixed_user_claim_keyname",
@@ -128,8 +143,8 @@ func akeylessAkeylessGatewayProducerRdpColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "tags",

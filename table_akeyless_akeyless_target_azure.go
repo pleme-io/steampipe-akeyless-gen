@@ -57,6 +57,16 @@ func akeylessAkeylessTargetAzureColumns() []*plugin.Column {
 			Description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)",
 		},
 		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
+		},
+		{
 			Name:        "max_versions",
 			Type:        proto.ColumnType_STRING,
 			Description: "Set the maximum number of versions, limited by the account settings defaults.",
@@ -75,6 +85,11 @@ func akeylessAkeylessTargetAzureColumns() []*plugin.Column {
 			Name:        "resource_name",
 			Type:        proto.ColumnType_STRING,
 			Description: "Azure resource name",
+		},
+		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
 		},
 		{
 			Name:        "subscription_id",

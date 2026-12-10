@@ -47,6 +47,16 @@ func akeylessAkeylessStaticSecretColumns() []*plugin.Column {
 			Description: "Description of the object",
 		},
 		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled. Both set the same\nfield; --ara-enabled shipped first and stays as an undocumented alias\nso existing scripts and the Terraform provider keep working.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
+		},
+		{
 			Name:        "format",
 			Type:        proto.ColumnType_STRING,
 			Description: "Secret format [text/json/key-value] (relevant only for type 'generic')",
@@ -65,6 +75,16 @@ func akeylessAkeylessStaticSecretColumns() []*plugin.Column {
 			Name:        "lock_during_sra_session",
 			Type:        proto.ColumnType_STRING,
 			Description: "Lock this secret for read/update while an SRA session is active",
+		},
+		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
 		},
 		{
 			Name:        "max_versions",

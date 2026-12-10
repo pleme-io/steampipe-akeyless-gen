@@ -137,6 +137,11 @@ func akeylessAkeylessPkiCertIssuerColumns() []*plugin.Column {
 			Description: "Enable ACME protocol",
 		},
 		{
+			Name:        "enable_scep",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, the cert issuer will support the scep protocol",
+		},
+		{
 			Name:        "expiration_event_in",
 			Type:        proto.ColumnType_JSON,
 			Description: "How many days before the expiration of the certificate would you like to be notified.",
@@ -212,6 +217,16 @@ func akeylessAkeylessPkiCertIssuerColumns() []*plugin.Column {
 			Description: "Province for issued certificate",
 		},
 		{
+			Name:        "scep_challenge_type",
+			Type:        proto.ColumnType_STRING,
+			Description: "SCEP challenge type. Only static is supported in this stage",
+		},
+		{
+			Name:        "scep_password",
+			Type:        proto.ColumnType_STRING,
+			Description: "SCEP static challenge password. Request-only; never returned by Describe",
+		},
+		{
 			Name:        "scheduled_renew",
 			Type:        proto.ColumnType_INT,
 			Description: "Number of days before expiration to renew certificates",
@@ -225,6 +240,11 @@ func akeylessAkeylessPkiCertIssuerColumns() []*plugin.Column {
 			Name:        "signer_key_name",
 			Type:        proto.ColumnType_STRING,
 			Description: "Key to sign certificates with",
+		},
+		{
+			Name:        "split_certificate_chain",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, separates the leaf certificate from the certificate chain.",
 		},
 		{
 			Name:        "street_address",

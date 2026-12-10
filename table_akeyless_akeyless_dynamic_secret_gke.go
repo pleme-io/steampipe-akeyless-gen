@@ -37,6 +37,16 @@ func akeylessAkeylessDynamicSecretGkeColumns() []*plugin.Column {
 			Description: "Description of the object",
 		},
 		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled; --ara-enabled\nshipped first and stays as an undocumented alias.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
+		},
+		{
 			Name:        "gke_account_key",
 			Type:        proto.ColumnType_STRING,
 			Description: "GCP service account key JSON (base64)",
@@ -89,6 +99,11 @@ func akeylessAkeylessDynamicSecretGkeColumns() []*plugin.Column {
 		{
 			Name:        "secure_access_allow_port_forwading",
 			Type:        proto.ColumnType_BOOL,
+			Description: "Deprecated: old misspelled param, kept for backwards-compatibility.\nHidden from help; use secure-access-allow-port-forwarding instead.",
+		},
+		{
+			Name:        "secure_access_allow_port_forwarding",
+			Type:        proto.ColumnType_BOOL,
 			Description: "Enable Port forwarding while using CLI access",
 		},
 		{
@@ -103,8 +118,8 @@ func akeylessAkeylessDynamicSecretGkeColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "tags",

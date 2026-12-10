@@ -27,6 +27,11 @@ func akeylessAkeylessRoleColumns() []*plugin.Column {
 			Description: "Allow this role to view analytics",
 		},
 		{
+			Name:        "approve_access_request",
+			Type:        proto.ColumnType_STRING,
+			Description: "Allow this role to approve Access Requests for items. Currently only 'none',\n'scoped' and 'all' values are supported. The tier controls how broadly the\napprover may list Auth Methods; neither tier lets them grant permissions they\ndo not already hold on the requested item or target.",
+		},
+		{
 			Name:        "ara_reports_access",
 			Type:        proto.ColumnType_STRING,
 			Description: "Allow this role to view Agentic Runtime Authority Dashboard. Currently only 'none', 'scoped',\n'all' values are supported.",
@@ -90,6 +95,11 @@ func akeylessAkeylessRoleColumns() []*plugin.Column {
 			Name:        "sra_reports_access",
 			Type:        proto.ColumnType_STRING,
 			Description: "Allow this role to view SRA reports",
+		},
+		{
+			Name:        "unlock_secrets",
+			Type:        proto.ColumnType_STRING,
+			Description: "Allow this role to force-unlock locked secrets. Currently only 'none', 'scoped' and 'all'\nvalues are supported.",
 		},
 		{
 			Name:        "usage_reports_access",

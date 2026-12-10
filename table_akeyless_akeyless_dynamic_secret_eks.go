@@ -72,6 +72,16 @@ func akeylessAkeylessDynamicSecretEksColumns() []*plugin.Column {
 			Description: "AWS secret access key for EKS",
 		},
 		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled; --ara-enabled\nshipped first and stays as an undocumented alias.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
+		},
+		{
 			Name:        "input_rule",
 			Type:        proto.ColumnType_JSON,
 			Description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)\nMirrors commands.AgenticRulesParams — kept separate because ResourceDS\ncannot embed it (different package, different struct layout).",
@@ -99,6 +109,11 @@ func akeylessAkeylessDynamicSecretEksColumns() []*plugin.Column {
 		{
 			Name:        "secure_access_allow_port_forwading",
 			Type:        proto.ColumnType_BOOL,
+			Description: "Deprecated: old misspelled param, kept for backwards-compatibility.\nHidden from help; use secure-access-allow-port-forwarding instead.",
+		},
+		{
+			Name:        "secure_access_allow_port_forwarding",
+			Type:        proto.ColumnType_BOOL,
 			Description: "Enable Port forwarding while using CLI access",
 		},
 		{
@@ -113,8 +128,8 @@ func akeylessAkeylessDynamicSecretEksColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "tags",

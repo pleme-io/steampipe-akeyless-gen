@@ -47,6 +47,16 @@ func akeylessAkeylessRotatedSecretSnowflakeColumns() []*plugin.Column {
 			Description: "Description of the object",
 		},
 		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled. Both set the same\nfield; --ara-enabled shipped first and stays as an undocumented alias\nso existing scripts and the Terraform provider keep working.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
+		},
+		{
 			Name:        "input_rule",
 			Type:        proto.ColumnType_JSON,
 			Description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)",
@@ -55,6 +65,16 @@ func akeylessAkeylessRotatedSecretSnowflakeColumns() []*plugin.Column {
 			Name:        "key",
 			Type:        proto.ColumnType_STRING,
 			Description: "Encryption key name for the secret value",
+		},
+		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
 		},
 		{
 			Name:        "max_versions",
@@ -85,6 +105,11 @@ func akeylessAkeylessRotatedSecretSnowflakeColumns() []*plugin.Column {
 			Name:        "private_key_file_name",
 			Type:        proto.ColumnType_STRING,
 			Description: "The path to the file containing the private key (relevant only for rotator-type=key)",
+		},
+		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
 		},
 		{
 			Name:        "rotated_password",
@@ -123,8 +148,8 @@ func akeylessAkeylessRotatedSecretSnowflakeColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "tags",

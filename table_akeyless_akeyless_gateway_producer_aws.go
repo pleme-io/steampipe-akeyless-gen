@@ -27,11 +27,6 @@ func akeylessAkeylessGatewayProducerAwsColumns() []*plugin.Column {
 			Description: "The access_mode field.",
 		},
 		{
-			Name:        "admin_rotation_interval_days",
-			Type:        proto.ColumnType_INT,
-			Description: "Admin credentials rotation interval (days)",
-		},
-		{
 			Name:        "ara_enabled",
 			Type:        proto.ColumnType_BOOL,
 			Description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.\nMirrors commands.AgenticRulesParams.AraEnabled.",
@@ -87,9 +82,14 @@ func akeylessAkeylessGatewayProducerAwsColumns() []*plugin.Column {
 			Description: "Protection from accidental deletion of this object [true/false]",
 		},
 		{
-			Name:        "enable_admin_rotation",
+			Name:        "enable_agentic_runtime_authority",
 			Type:        proto.ColumnType_BOOL,
-			Description: "Automatic admin credentials rotation",
+			Description: "EnableAra is the documented spelling of AraEnabled; --ara-enabled\nshipped first and stays as an undocumented alias.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
 		},
 		{
 			Name:        "input_rule",
@@ -138,8 +138,8 @@ func akeylessAkeylessGatewayProducerAwsColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "tags",

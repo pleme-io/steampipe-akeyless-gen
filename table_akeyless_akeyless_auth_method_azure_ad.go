@@ -137,6 +137,11 @@ func akeylessAkeylessAuthMethodAzureAdColumns() []*plugin.Column {
 			Description: "Auth Method name",
 		},
 		{
+			Name:        "owner",
+			Type:        proto.ColumnType_STRING,
+			Description: "Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner\nand pass an empty value to clear it",
+		},
+		{
 			Name:        "product_type",
 			Type:        proto.ColumnType_JSON,
 			Description: "Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]",

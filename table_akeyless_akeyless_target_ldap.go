@@ -57,6 +57,16 @@ func akeylessAkeylessTargetLdapColumns() []*plugin.Column {
 			Description: "LDAP server URL (e.g., ldap://host:389)",
 		},
 		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
+		},
+		{
 			Name:        "max_versions",
 			Type:        proto.ColumnType_STRING,
 			Description: "Set the maximum number of versions, limited by the account settings defaults.",
@@ -65,6 +75,11 @@ func akeylessAkeylessTargetLdapColumns() []*plugin.Column {
 			Name:        "name",
 			Type:        proto.ColumnType_STRING,
 			Description: "Target name",
+		},
+		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
 		},
 		{
 			Name:        "server_type",

@@ -52,6 +52,16 @@ func akeylessAkeylessTargetSectigoColumns() []*plugin.Column {
 			Description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)",
 		},
 		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
+		},
+		{
 			Name:        "max_versions",
 			Type:        proto.ColumnType_STRING,
 			Description: "Set the maximum number of versions, limited by the account settings defaults.",
@@ -65,6 +75,11 @@ func akeylessAkeylessTargetSectigoColumns() []*plugin.Column {
 			Name:        "organization_id",
 			Type:        proto.ColumnType_INT,
 			Description: "Organization ID in Sectigo account",
+		},
+		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
 		},
 		{
 			Name:        "timeout",

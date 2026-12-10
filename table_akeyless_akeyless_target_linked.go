@@ -37,6 +37,21 @@ func akeylessAkeylessTargetLinkedColumns() []*plugin.Column {
 			Description: "Hosts for the linked target",
 		},
 		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
+		},
+		{
+			Name:        "max_versions",
+			Type:        proto.ColumnType_STRING,
+			Description: "Set the maximum number of versions, limited by the account settings defaults.",
+		},
+		{
 			Name:        "name",
 			Type:        proto.ColumnType_STRING,
 			Description: "Target name",
@@ -45,6 +60,11 @@ func akeylessAkeylessTargetLinkedColumns() []*plugin.Column {
 			Name:        "parent_target_name",
 			Type:        proto.ColumnType_STRING,
 			Description: "Parent target name to link to",
+		},
+		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
 		},
 		{
 			Name:        "type",

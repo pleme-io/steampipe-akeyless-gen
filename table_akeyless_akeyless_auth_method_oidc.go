@@ -82,6 +82,11 @@ func akeylessAkeylessAuthMethodOidcColumns() []*plugin.Column {
 			Description: "Force sub-claims enforcement",
 		},
 		{
+			Name:        "gateway_url",
+			Type:        proto.ColumnType_STRING,
+			Description: "Akeyless Gateway URL (Configuration Management port). Relevant only when working with Gateway mode",
+		},
+		{
 			Name:        "gw_bound_ips",
 			Type:        proto.ColumnType_JSON,
 			Description: "Gateway CIDR whitelist",
@@ -102,6 +107,11 @@ func akeylessAkeylessAuthMethodOidcColumns() []*plugin.Column {
 			Description: "Auth Method name",
 		},
 		{
+			Name:        "owner",
+			Type:        proto.ColumnType_STRING,
+			Description: "Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner\nand pass an empty value to clear it",
+		},
+		{
 			Name:        "product_type",
 			Type:        proto.ColumnType_JSON,
 			Description: "Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]",
@@ -115,6 +125,26 @@ func akeylessAkeylessAuthMethodOidcColumns() []*plugin.Column {
 			Name:        "required_scopes_prefix",
 			Type:        proto.ColumnType_STRING,
 			Description: "Prefix for required scopes",
+		},
+		{
+			Name:        "scim_bearer_access_id",
+			Type:        proto.ColumnType_STRING,
+			Description: "Access ID of the API Key auth method the IdP uses as the SCIM bearer",
+		},
+		{
+			Name:        "scim_enabled",
+			Type:        proto.ColumnType_STRING,
+			Description: "Enable SCIM provisioning for this auth method [true/false]",
+		},
+		{
+			Name:        "scim_endpoint",
+			Type:        proto.ColumnType_STRING,
+			Description: "Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway",
+		},
+		{
+			Name:        "scim_gateway_url",
+			Type:        proto.ColumnType_STRING,
+			Description: "URL of the Akeyless Gateway that serves the SCIM endpoint to the IdP, for example https://gateway.example.com:8000. Required for the private endpoint",
 		},
 		{
 			Name:        "subclaims_delimiters",

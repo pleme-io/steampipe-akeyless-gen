@@ -22,6 +22,11 @@ func tableAkeylessAkeylessUsc() *plugin.Table {
 func akeylessAkeylessUscColumns() []*plugin.Column {
 	return []*plugin.Column{
 		{
+			Name:        "aws_account_id",
+			Type:        proto.ColumnType_STRING,
+			Description: "The AWS account ID to create the secret in. Required when the connector spans multiple account IDs.",
+		},
+		{
 			Name:        "binary_value",
 			Type:        proto.ColumnType_BOOL,
 			Description: "Use this option if the universal secrets value is a base64 encoded binary",
@@ -54,7 +59,7 @@ func akeylessAkeylessUscColumns() []*plugin.Column {
 		{
 			Name:        "region",
 			Type:        proto.ColumnType_STRING,
-			Description: "Optional, create secret in a specific region (GCP only).\nIf empty, a global secret will be created (provider default).",
+			Description: "AWS Organization scope region or GCP regional secret location.\nGCP creates a global secret when empty.",
 		},
 		{
 			Name:        "remote_secret_activation_date",

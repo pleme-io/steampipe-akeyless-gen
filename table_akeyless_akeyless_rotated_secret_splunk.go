@@ -52,6 +52,16 @@ func akeylessAkeylessRotatedSecretSplunkColumns() []*plugin.Column {
 			Description: "Description of the object",
 		},
 		{
+			Name:        "enable_agentic_runtime_authority",
+			Type:        proto.ColumnType_BOOL,
+			Description: "EnableAra is the documented spelling of AraEnabled. Both set the same\nfield; --ara-enabled shipped first and stays as an undocumented alias\nso existing scripts and the Terraform provider keep working.",
+		},
+		{
+			Name:        "enable_ai_quorum",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Turns on AI Quorum checks for this item.",
+		},
+		{
 			Name:        "expiration_date",
 			Type:        proto.ColumnType_STRING,
 			Description: "Token expiration date in YYYY-MM-DD format (required for rotator-type=token when manual rotation is selected and no existing token is provided). Time will be set to 00:00 UTC.",
@@ -77,6 +87,16 @@ func akeylessAkeylessRotatedSecretSplunkColumns() []*plugin.Column {
 			Description: "Encryption key name for the secret value",
 		},
 		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
+		},
+		{
 			Name:        "max_versions",
 			Type:        proto.ColumnType_STRING,
 			Description: "Maximum number of versions",
@@ -95,6 +115,11 @@ func akeylessAkeylessRotatedSecretSplunkColumns() []*plugin.Column {
 			Name:        "password_length",
 			Type:        proto.ColumnType_STRING,
 			Description: "Length of the password to be generated",
+		},
+		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
 		},
 		{
 			Name:        "rotated_password",
@@ -128,8 +153,8 @@ func akeylessAkeylessRotatedSecretSplunkColumns() []*plugin.Column {
 		},
 		{
 			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "If set, dry-run will be skipped",
+			Type:        proto.ColumnType_BOOL,
+			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
 			Name:        "splunk_token",

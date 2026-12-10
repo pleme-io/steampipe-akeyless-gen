@@ -37,9 +37,29 @@ func akeylessAkeylessTargetLetsEncryptColumns() []*plugin.Column {
 			Description: "Target description",
 		},
 		{
+			Name:        "dns_propagation_wait",
+			Type:        proto.ColumnType_STRING,
+			Description: "Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only",
+		},
+		{
+			Name:        "dns_resolvers",
+			Type:        proto.ColumnType_JSON,
+			Description: "Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only",
+		},
+		{
+			Name:        "dns_skip_precheck",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only",
+		},
+		{
 			Name:        "dns_target_creds",
 			Type:        proto.ColumnType_STRING,
 			Description: "Name of existing cloud target for DNS credentials. Required when acme-challenge=dns. Supported: AWS, Azure, GCP, Cloudflare targets",
+		},
+		{
+			Name:        "dns_timeout",
+			Type:        proto.ColumnType_STRING,
+			Description: "Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only",
 		},
 		{
 			Name:        "dns_zone",
@@ -72,6 +92,16 @@ func akeylessAkeylessTargetLetsEncryptColumns() []*plugin.Column {
 			Description: "The lets_encrypt_url field.",
 		},
 		{
+			Name:        "lock_on_read",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock this secret after each successful value read",
+		},
+		{
+			Name:        "lock_ttl",
+			Type:        proto.ColumnType_STRING,
+			Description: "Lock TTL in minutes",
+		},
+		{
 			Name:        "max_versions",
 			Type:        proto.ColumnType_STRING,
 			Description: "Set the maximum number of versions, limited by the account settings defaults.",
@@ -85,6 +115,11 @@ func akeylessAkeylessTargetLetsEncryptColumns() []*plugin.Column {
 			Name:        "resource_group",
 			Type:        proto.ColumnType_STRING,
 			Description: "Azure resource group name. Required when dns-target-creds points to Azure target",
+		},
+		{
+			Name:        "rotate_on_unlock",
+			Type:        proto.ColumnType_STRING,
+			Description: "Rotate this secret after it is unlocked",
 		},
 		{
 			Name:        "timeout",
