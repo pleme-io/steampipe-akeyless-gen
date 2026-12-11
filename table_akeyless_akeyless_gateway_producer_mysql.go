@@ -6,7 +6,6 @@ import (
 
 	"github.com/turbot/steampipe-plugin-sdk/v5/grpc/proto"
 	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"
-	"github.com/turbot/steampipe-plugin-sdk/v5/plugin/transform"
 )
 
 func tableAkeylessAkeylessGatewayProducerMysql() *plugin.Table {
@@ -131,12 +130,6 @@ func akeylessAkeylessGatewayProducerMysqlColumns() []*plugin.Column {
 			Name:        "skip_dry_run",
 			Type:        proto.ColumnType_BOOL,
 			Description: "If set, dry-run will be skipped [true/false]",
-		},
-		{
-			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10)",
-			Transform:   transform.FromConstant(nil),
 		},
 		{
 			Name:        "ssl",

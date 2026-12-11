@@ -160,12 +160,6 @@ func akeylessAkeylessDynamicSecretAwsColumns() []*plugin.Column {
 			Description: "If set, dry-run will be skipped [true/false]",
 		},
 		{
-			Name:        "skip_dry_run",
-			Type:        proto.ColumnType_STRING,
-			Description: "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10)",
-			Transform:   transform.FromConstant(nil),
-		},
-		{
 			Name:        "tags",
 			Type:        proto.ColumnType_JSON,
 			Description: "Tags for the producer",
