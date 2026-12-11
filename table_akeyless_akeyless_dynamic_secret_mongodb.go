@@ -6,6 +6,7 @@ import (
 
 	"github.com/turbot/steampipe-plugin-sdk/v5/grpc/proto"
 	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"
+	"github.com/turbot/steampipe-plugin-sdk/v5/plugin/transform"
 )
 
 func tableAkeylessAkeylessDynamicSecretMongodb() *plugin.Table {
@@ -24,7 +25,7 @@ func akeylessAkeylessDynamicSecretMongodbColumns() []*plugin.Column {
 		{
 			Name:        "ara_enabled",
 			Type:        proto.ColumnType_BOOL,
-			Description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.\nMirrors commands.AgenticRulesParams.AraEnabled.",
+			Description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.",
 		},
 		{
 			Name:        "custom_username_template",
@@ -44,17 +45,17 @@ func akeylessAkeylessDynamicSecretMongodbColumns() []*plugin.Column {
 		{
 			Name:        "enable_agentic_runtime_authority",
 			Type:        proto.ColumnType_BOOL,
-			Description: "EnableAra is the documented spelling of AraEnabled; --ara-enabled\nshipped first and stays as an undocumented alias.",
+			Description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.",
 		},
 		{
 			Name:        "enable_ai_quorum",
 			Type:        proto.ColumnType_BOOL,
-			Description: "Turns on AI Quorum checks for this item.",
+			Description: "Deprecated, use update-item. Turns on AI Quorum checks for this item.",
 		},
 		{
 			Name:        "input_rule",
 			Type:        proto.ColumnType_JSON,
-			Description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)\nMirrors commands.AgenticRulesParams — kept separate because ResourceDS\ncannot embed it (different package, different struct layout).",
+			Description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)",
 		},
 		{
 			Name:        "item_custom_fields",
@@ -134,7 +135,7 @@ func akeylessAkeylessDynamicSecretMongodbColumns() []*plugin.Column {
 		{
 			Name:        "output_rule",
 			Type:        proto.ColumnType_JSON,
-			Description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)",
+			Description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)",
 		},
 		{
 			Name:        "password_length",
@@ -155,6 +156,12 @@ func akeylessAkeylessDynamicSecretMongodbColumns() []*plugin.Column {
 			Name:        "skip_dry_run",
 			Type:        proto.ColumnType_BOOL,
 			Description: "If set, dry-run will be skipped [true/false]",
+		},
+		{
+			Name:        "skip_dry_run",
+			Type:        proto.ColumnType_STRING,
+			Description: "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10)",
+			Transform:   transform.FromConstant(nil),
 		},
 		{
 			Name:        "tags",

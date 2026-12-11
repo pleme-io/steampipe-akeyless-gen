@@ -34,7 +34,7 @@ func akeylessAkeylessStaticSecretColumns() []*plugin.Column {
 		{
 			Name:        "ara_enabled",
 			Type:        proto.ColumnType_BOOL,
-			Description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.\nWhen false, user-defined input/output rules are stored but not enforced;\nthe base security validation still runs.\n\nAraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes\nits wire value (see akl.OptionalBool) so an explicit false survives the\ncurl-proxy relay instead of being dropped like a default-false bool flag.",
+			Description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.",
 		},
 		{
 			Name:        "delete_protection",
@@ -49,12 +49,12 @@ func akeylessAkeylessStaticSecretColumns() []*plugin.Column {
 		{
 			Name:        "enable_agentic_runtime_authority",
 			Type:        proto.ColumnType_BOOL,
-			Description: "EnableAra is the documented spelling of AraEnabled. Both set the same\nfield; --ara-enabled shipped first and stays as an undocumented alias\nso existing scripts and the Terraform provider keep working.",
+			Description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.",
 		},
 		{
 			Name:        "enable_ai_quorum",
 			Type:        proto.ColumnType_BOOL,
-			Description: "Turns on AI Quorum checks for this item.",
+			Description: "Deprecated, use update-item. Turns on AI Quorum checks for this item.",
 		},
 		{
 			Name:        "format",
@@ -69,7 +69,7 @@ func akeylessAkeylessStaticSecretColumns() []*plugin.Column {
 		{
 			Name:        "input_rule",
 			Type:        proto.ColumnType_JSON,
-			Description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)",
+			Description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)",
 		},
 		{
 			Name:        "lock_during_sra_session",
@@ -99,7 +99,7 @@ func akeylessAkeylessStaticSecretColumns() []*plugin.Column {
 		{
 			Name:        "output_rule",
 			Type:        proto.ColumnType_JSON,
-			Description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)",
+			Description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)",
 		},
 		{
 			Name:        "protection_key",

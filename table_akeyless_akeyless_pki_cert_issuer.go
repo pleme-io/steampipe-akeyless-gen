@@ -217,14 +217,24 @@ func akeylessAkeylessPkiCertIssuerColumns() []*plugin.Column {
 			Description: "Province for issued certificate",
 		},
 		{
+			Name:        "scep_azure_target",
+			Type:        proto.ColumnType_STRING,
+			Description: "Existing Azure target to associate in dynamic mode",
+		},
+		{
 			Name:        "scep_challenge_type",
 			Type:        proto.ColumnType_STRING,
-			Description: "SCEP challenge type. Only static is supported in this stage",
+			Description: "SCEP challenge type. Supported values: static and dynamic",
 		},
 		{
 			Name:        "scep_password",
 			Type:        proto.ColumnType_STRING,
 			Description: "SCEP static challenge password. Request-only; never returned by Describe",
+		},
+		{
+			Name:        "scep_ra_key_name",
+			Type:        proto.ColumnType_STRING,
+			Description: "SCEP RA key name (intune mode only)",
 		},
 		{
 			Name:        "scheduled_renew",

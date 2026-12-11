@@ -394,7 +394,7 @@ func akeylessAkeylessGatewayMigrationColumns() []*plugin.Column {
 		{
 			Name:        "target_name",
 			Type:        proto.ColumnType_STRING,
-			Description: "Name of existing target to use to create the migration",
+			Description: "Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)",
 		},
 		{
 			Name:        "type",

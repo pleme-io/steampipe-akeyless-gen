@@ -32,6 +32,11 @@ func akeylessAkeylessTargetAwsColumns() []*plugin.Column {
 			Description: "AWS access key ID",
 		},
 		{
+			Name:        "custom_field",
+			Type:        proto.ColumnType_JSON,
+			Description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+		},
+		{
 			Name:        "delete_protection",
 			Type:        proto.ColumnType_STRING,
 			Description: "Protection from accidental deletion of this object [true/false]",

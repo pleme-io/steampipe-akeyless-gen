@@ -6,6 +6,7 @@ import (
 
 	"github.com/turbot/steampipe-plugin-sdk/v5/grpc/proto"
 	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"
+	"github.com/turbot/steampipe-plugin-sdk/v5/plugin/transform"
 )
 
 func tableAkeylessAkeylessRotatedSecretGcp() *plugin.Table {
@@ -24,7 +25,7 @@ func akeylessAkeylessRotatedSecretGcpColumns() []*plugin.Column {
 		{
 			Name:        "ara_enabled",
 			Type:        proto.ColumnType_BOOL,
-			Description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.\nWhen false, user-defined input/output rules are stored but not enforced;\nthe base security validation still runs.\n\nAraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes\nits wire value (see akl.OptionalBool) so an explicit false survives the\ncurl-proxy relay instead of being dropped like a default-false bool flag.",
+			Description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.",
 		},
 		{
 			Name:        "authentication_credentials",
@@ -35,6 +36,11 @@ func akeylessAkeylessRotatedSecretGcpColumns() []*plugin.Column {
 			Name:        "auto_rotate",
 			Type:        proto.ColumnType_STRING,
 			Description: "Whether to automatically rotate every rotation-interval days [true/false]",
+		},
+		{
+			Name:        "custom_field",
+			Type:        proto.ColumnType_JSON,
+			Description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
 		},
 		{
 			Name:        "delete_protection",
@@ -49,12 +55,12 @@ func akeylessAkeylessRotatedSecretGcpColumns() []*plugin.Column {
 		{
 			Name:        "enable_agentic_runtime_authority",
 			Type:        proto.ColumnType_BOOL,
-			Description: "EnableAra is the documented spelling of AraEnabled. Both set the same\nfield; --ara-enabled shipped first and stays as an undocumented alias\nso existing scripts and the Terraform provider keep working.",
+			Description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.",
 		},
 		{
 			Name:        "enable_ai_quorum",
 			Type:        proto.ColumnType_BOOL,
-			Description: "Turns on AI Quorum checks for this item.",
+			Description: "Deprecated, use update-item. Turns on AI Quorum checks for this item.",
 		},
 		{
 			Name:        "gcp_key",
@@ -94,7 +100,7 @@ func akeylessAkeylessRotatedSecretGcpColumns() []*plugin.Column {
 		{
 			Name:        "input_rule",
 			Type:        proto.ColumnType_JSON,
-			Description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)",
+			Description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)",
 		},
 		{
 			Name:        "key",
@@ -124,7 +130,7 @@ func akeylessAkeylessRotatedSecretGcpColumns() []*plugin.Column {
 		{
 			Name:        "output_rule",
 			Type:        proto.ColumnType_JSON,
-			Description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)",
+			Description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)",
 		},
 		{
 			Name:        "password_length",
@@ -160,6 +166,12 @@ func akeylessAkeylessRotatedSecretGcpColumns() []*plugin.Column {
 			Name:        "skip_dry_run",
 			Type:        proto.ColumnType_BOOL,
 			Description: "If set, dry-run will be skipped [true/false]",
+		},
+		{
+			Name:        "skip_dry_run",
+			Type:        proto.ColumnType_STRING,
+			Description: "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10)",
+			Transform:   transform.FromConstant(nil),
 		},
 		{
 			Name:        "tags",

@@ -32,6 +32,11 @@ func akeylessAkeylessTargetLdapColumns() []*plugin.Column {
 			Description: "LDAP bind DN password",
 		},
 		{
+			Name:        "custom_field",
+			Type:        proto.ColumnType_JSON,
+			Description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2",
+		},
+		{
 			Name:        "delete_protection",
 			Type:        proto.ColumnType_BOOL,
 			Description: "Enable delete protection",

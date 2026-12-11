@@ -167,9 +167,34 @@ func akeylessAkeylessTargetDbColumns() []*plugin.Column {
 			Description: "Target name",
 		},
 		{
+			Name:        "oracle_failover_timeout",
+			Type:        proto.ColumnType_INT,
+			Description: "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.",
+		},
+		{
 			Name:        "oracle_service_name",
 			Type:        proto.ColumnType_STRING,
 			Description: "Oracle service name",
+		},
+		{
+			Name:        "oracle_standby_host",
+			Type:        proto.ColumnType_STRING,
+			Description: "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.",
+		},
+		{
+			Name:        "oracle_standby_port",
+			Type:        proto.ColumnType_STRING,
+			Description: "The oracle_standby_port field.",
+		},
+		{
+			Name:        "oracle_standby_remove",
+			Type:        proto.ColumnType_BOOL,
+			Description: "Remove the standby and return the target to Single Host mode (update only).",
+		},
+		{
+			Name:        "oracle_standby_service",
+			Type:        proto.ColumnType_STRING,
+			Description: "The oracle_standby_service field.",
 		},
 		{
 			Name:        "oracle_wallet_login_type",
